@@ -1,0 +1,20 @@
+[package]
+name = "rustprox"
+version = "0.1.0"
+edition = "2021"
+description = "A lean onion-routing overlay network over UDP"
+
+[dependencies]
+aes = "0.8"
+blake2 = "0.10"
+chacha20 = "0.9"
+chacha20poly1305 = "0.10"
+rand_core = { version = "0.6", features = ["getrandom"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
